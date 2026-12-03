@@ -1,0 +1,20 @@
+{
+  "name": "喵来提醒",
+  "description": "Windows 桌面待办提醒工具：到点置顶弹窗、循环提醒、托盘常驻、桌面悬浮窗、开机自启。",
+  "version": "",
+  "platforms": [
+    "pc"
+  ],
+  "category": "效率工具",
+  "icon": "⏰",
+  "color": "#EF5B5B",
+  "tags": [
+    "待办",
+    "提醒",
+    "置顶"
+  ],
+  "homepage": "https://github.com/H-ZHOWEI/miaolaitixing",
+  "fallback": {
+    "pc": "dist/喵来提醒.exe"
+  }
+}
