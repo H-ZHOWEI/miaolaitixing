@@ -16,5 +16,6 @@
   "homepage": "https://github.com/H-ZHOWEI/miaolaitixing",
   "fallback": {
     "pc": "dist/喵来提醒.exe"
-  }
+  },
+  "release_date": "2026-11-14"
 }
