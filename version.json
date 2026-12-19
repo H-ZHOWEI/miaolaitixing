@@ -1,0 +1,9 @@
+{
+  "version": "1.1.0",
+  "download_url": "https://raw.githubusercontent.com/H-ZHOWEI/miaolaitixing/main/dist/%E5%96%B5%E6%9D%A5%E6%8F%90%E9%86%92.exe",
+  "notes": "【数据更安全】保存改为原子写入+自动备份+每日快照，断电不再丢任务；循环任务过期不再连环弹窗；开机自启假勾选已修复。\n【更省资源】定时器从三百多个降到 3 个，悬浮窗不再闪烁。\n【更智能】备注里直接写“明天下午3点开会”“30分钟后喝水”自动识别时间；新增夜间免打扰；新增版本自动更新。",
+  "sha256": "fbda6089e5db5b539baadeef5f19542f8c69fbacd2b0c703114eee866c3d262e",
+  "size": 38591788,
+  "pub_date": "2026-12-19",
+  "mandatory": false
+}

@@ -2,6 +2,8 @@
 tasks.json
 tasks.bak.json
 *.bak
+backups/
+*_新版_*.exe
 
 # ==== 构建产物 ====
 build/
