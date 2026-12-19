@@ -28,7 +28,7 @@ from PyQt5.QtGui import QFont, QIcon, QColor, QDesktopServices
 DT_FMT = "%Y年%m月%d日%H时%M分"
 
 # ---------- 更新功能配置（清单直链 + 镜像） ----------
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 REPO_RAW = "https://raw.githubusercontent.com/H-ZHOWEI/miaolaitixing/main"
 VERSION_URLS = [
     f"{REPO_RAW}/version.json?_t=",
@@ -1228,6 +1228,21 @@ class UpdateManager(QObject):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._cancel = threading.Event()
+        self._check_busy = False
+        self._download_busy = False
+
+    def check_update(self):
+        """异步入口：把网络检查丢到后台线程，绝不阻塞 GUI 主线程。"""
+        if self._check_busy:
+            return
+        self._check_busy = True
+        threading.Thread(target=self._check_update_worker, daemon=True).start()
+
+    def _check_update_worker(self):
+        try:
+            self._do_check_update()
+        finally:
+            self._check_busy = False
 
     def get_update_urls(self):
         override = reg_get(UPDATE_URL_OVERRIDE_VAL, "")
@@ -1236,7 +1251,7 @@ class UpdateManager(QObject):
             urls.insert(0, override.rstrip('?') + "?_t=")
         return urls
 
-    def check_update(self):
+    def _do_check_update(self):
         stamp = str(int(time.time()))
 
         def fetch(idx_url):
@@ -1279,6 +1294,19 @@ class UpdateManager(QObject):
         self.check_done.emit(best_info, name)
 
     def download(self, info):
+        """异步入口：把下载丢到后台线程，绝不阻塞 GUI 主线程。"""
+        if self._download_busy:
+            return
+        self._download_busy = True
+        threading.Thread(target=self._download_worker, args=(info,), daemon=True).start()
+
+    def _download_worker(self, info):
+        try:
+            self._do_download(info)
+        finally:
+            self._download_busy = False
+
+    def _do_download(self, info):
         self._cancel.clear()
         size = int(info.get('size', 0) or 0)
         expect_sha = (info.get('sha256') or '').strip().lower()
